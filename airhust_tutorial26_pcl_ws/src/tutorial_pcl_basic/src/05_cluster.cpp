@@ -63,15 +63,18 @@ void cluster(const Cloud::ConstPtr& cloud, std::vector<pcl::PointIndices>& clust
   // 搜索树：3.4 讲的 k-d 树，在这里显式登场
   auto tree = pcl::make_shared<pcl::search::KdTree<pcl::PointXYZI>>();
   tree->setInputCloud(cloud);          // 必须和输入是同一份点云
-
+  //同理，创建一个kdtree的结构
+  //kdtree的意思就是在这个3D空间内采用二分法把整个房间分成一小块一小块的，从而减少运算量
   pcl::EuclideanClusterExtraction<pcl::PointXYZI> ec;
+  //产生一个欧式聚类，就是在一个范围内的点属于一个物体
   ec.setInputCloud(cloud);
   ec.setSearchMethod(tree);            // 把树交给它
   ec.setClusterTolerance(0.12);        // 连接容差：12cm 内算"连着"
+  //设置成一个物品的阈值
   ec.setMinClusterSize(50);            // 少于 50 点的堆扔掉（多半是噪声）
   ec.setMaxClusterSize(10000);         // 超过的整堆排除（不会自动拆）
   ec.extract(clusters);                // 结果：每堆一组下标
-
+  //就是输出到一个变量里面
 
   // ---- TODO 1 -------------------------------------------------------------
   // 用 pcl::EuclideanClusterExtraction 把点按距离分组。
@@ -84,8 +87,9 @@ void cluster(const Cloud::ConstPtr& cloud, std::vector<pcl::PointIndices>& clust
 // 算一堆的点数和中心。
 std::size_t clusterCenter(const Cloud::ConstPtr& cloud, const pcl::PointIndices& one,
                           Eigen::Vector4f& centroid) {
-                         
+                         //这里面的centroid就是一个打包的数，跟前面一样，xyz还有一个占位
   pcl::compute3DCentroid(*cloud, one.indices, centroid);   // 中心写进 centroid
+  //用这个函数通过one.indices这个东西里面的物体数来计算每个物体的质心，存储到centroid里面
   return one.indices.size();                               // 这堆的点数
 
 

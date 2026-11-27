@@ -40,26 +40,28 @@ void saveCloud(const Cloud& cloud, const std::string& file) {
 // 输入只读，结果写入调用方提供的 output。
 void downsample(const Cloud::ConstPtr& cloud, Cloud& output, float leaf) {
 	
-  pcl::VoxelGrid<pcl::PointXYZI> grid;
-  grid.setInputCloud(cloud);          // 收 ConstPtr，正好传 raw/sampled
-  grid.setLeafSize(leaf, leaf, leaf); // 单位是米！0.05 = 5cm
-  grid.filter(output);                // 结果写进 output
+  pcl::VoxelGrid<pcl::PointXYZI> grid;//创建了一个grid变量来储存这个
+	//voxelgrid这个下面有几个函数，就是下面的那些
+  grid.setInputCloud(cloud);          // 输入一个点云
+  grid.setLeafSize(leaf, leaf, leaf); // 设置像素块的大小
+  grid.filter(output);                // 处理这个点云，把最后的结果保存到output里面
 
 
   // TODO 1：用 VoxelGrid 降采样，结果写入 output。
   // 参数见 3.3「怎么解决」，可以自行调整。
   // 示例（leaf = 0.05）：体素降采样后 91064 点。
   std::cout << "按体素大小合并重复点\n";
-  // gunmu
+  // 棍母
 }
 
 void denoise(const Cloud::ConstPtr& cloud, Cloud& output, int mean_k, double stddev) {
 	
   pcl::StatisticalOutlierRemoval<pcl::PointXYZI> sor;
+	//除去冗杂的函数，同样包含下面这些子内容
   sor.setInputCloud(cloud);
-  sor.setMeanK(mean_k);              // 参考几个邻居，一般 10~50，这里 20
-  sor.setStddevMulThresh(stddev);    // 宽几个标准差，一般 0.5~3.0，这里 1.0
-  sor.filter(output);
+  sor.setMeanK(mean_k);              // 这个函数就是它算几个邻居
+  sor.setStddevMulThresh(stddev);    // 宽几个标准差，标准差越小，删掉越狠
+  sor.filter(output);				//就是处理一下，输出
 
 
   // TODO 2：用 StatisticalOutlierRemoval 去噪，结果写入 output。
@@ -72,8 +74,10 @@ void denoise(const Cloud::ConstPtr& cloud, Cloud& output, int mean_k, double std
 void region(const Cloud::ConstPtr& cloud, Cloud& output) {
 	
   pcl::CropBox<pcl::PointXYZI> crop;
+	//这个同理，就是设置一个盒子的大小bro
   crop.setInputCloud(cloud);
   crop.setMin(Eigen::Vector4f(1.8f,  1.8f, 0.60f, 1.0f));
+	//这个东西就是传入了一个打包的函数，就是x，y，z，占位，设置最小点和最大点
   crop.setMax(Eigen::Vector4f(3.5f,  4.5f, 1.20f, 1.0f));
   crop.filter(output);
 
@@ -83,6 +87,7 @@ void region(const Cloud::ConstPtr& cloud, Cloud& output) {
   // 示例（x 1.8~3.5、y 1.8~4.5、z 0.60~1.20）：区域内 3987 点。
   std::cout << "按给定范围提取区域\n";
   //weishenmeyaojiazheyihang kenghaiwo
+	//我的意思是为什么这有个占位的赋值（）
 }
 
 int main(int argc, char** argv) try {
@@ -91,6 +96,7 @@ int main(int argc, char** argv) try {
   auto sampled = pcl::make_shared<Cloud>();
   auto denoised = pcl::make_shared<Cloud>();
   auto objects = pcl::make_shared<Cloud>();
+	//这四个的意思创建几个储存点云的output，注意看后面的函数
 
   // 读取一帧。
   readCloud(argc > 1 ? argv[1] : dataPath("demo_room_noisy.pcd"), *raw);

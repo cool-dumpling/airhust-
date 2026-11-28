@@ -234,6 +234,7 @@ int main(int argc, char** argv) {
   pub_result = nh.advertise<sensor_msgs::PointCloud2>("/pipeline_result", 1, true);
   //pub下的每一个子
   auto sub = nh.subscribe("/cloud_registered", 1, cloudCallback);
+  //我去这个点云数据哪里来的呢，原来是在上一章里面launch自己订阅的节点啊
   ROS_INFO("s07_pipeline: subscribed /cloud_registered");
   ros::spin();
   //一直在等待传入数据，一旦传入就给巨大封装的那个大函数

@@ -112,7 +112,8 @@ rosrun template template； run template里面的同名程序
 
 7.走个流程，具体可以看05里面那一串，从头到尾都做了什么
 
-8.扩展一下罢了
+8.扩展一下罢了，哈哈你要问我看没看，我真力竭了，就这样吧，让我学习一下PCL2吧
+
 <img width="597" height="433" alt="屏幕截图 2026-11-28 210209" src="https://github.com/user-attachments/assets/2d937524-3320-4e2b-bb4f-83c48574f652" />
 ？？还有一个去除冗余失败的例子，你只是怕了
 
